@@ -11,7 +11,7 @@ Every share runs the JSONL through these regex patterns in order. Matches are re
 | `anthropic_key` | `sk-ant-[A-Za-z0-9_-]{40,}` | |
 | `openai_key` | `sk-(?:proj-)?[A-Za-z0-9_-]{40,}` | Includes project keys |
 | `aws_access_key` | `AKIA[0-9A-Z]{16}` | |
-| `aws_secret_key` | `(?<![A-Za-z0-9])[A-Za-z0-9/+=]{40}(?![A-Za-z0-9])` | **Aggressive**, false-positive prone (any 40-char base64 run with non-alnum boundaries). Accepted because false-negatives leak real credentials. |
+| `aws_secret_key` | `(?<![A-Za-z0-9])[A-Za-z0-9/+=]{40}(?![A-Za-z0-9])` | **Aggressive**, false-positive prone (any 40-char base64 run with non-alnum boundaries). Accepted because false-negatives leak real credentials. Does not redact the project root of the session, because resume must rewrite that path. |
 | `github_pat` | `ghp_[A-Za-z0-9]{36}` | |
 | `github_oauth` | `gho_[A-Za-z0-9]{36}` | |
 | `github_app` | `(?:ghu\|ghs)_[A-Za-z0-9]{36}` | User and server app tokens |

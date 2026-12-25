@@ -155,6 +155,7 @@ export async function executeShare(
   const { output: redactedJsonl, counts: parentCounts } = redact(
     rawJsonl,
     allPatterns,
+    stats.cwd,
   );
 
   // Redact subagent JSONLs alongside the parent. We accumulate counts so the
@@ -163,7 +164,7 @@ export async function executeShare(
   const totalCounts: Record<string, number> = { ...parentCounts };
   for (const sub of files.subagents) {
     const raw = await readFile(sub, 'utf8');
-    const r = redact(raw, allPatterns);
+    const r = redact(raw, allPatterns, stats.cwd);
     subagentRedactions.push({ basename: basename(sub), output: r.output });
     for (const [type, n] of Object.entries(r.counts)) {
       totalCounts[type] = (totalCounts[type] ?? 0) + n;

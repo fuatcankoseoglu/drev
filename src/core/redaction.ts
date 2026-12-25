@@ -24,14 +24,25 @@ export const DEFAULT_PATTERNS: RedactionPattern[] = [
   { type: 'stripe_key', regex: /(?:sk|pk|rk)_(?:test|live)_[A-Za-z0-9]{24,}/g },
 ];
 
+// A shorter root can occur by chance inside a real secret, so it is not protected.
+const MIN_PROTECTED_ROOT_LENGTH = 8;
+
+// `projectRoot` is the known session cwd. The aws_secret_key pattern can match a
+// 40-char part of a normal path, and resume cannot rewrite a redacted root. The
+// text around each occurrence of the root is still scanned.
 export function redact(
   jsonl: string,
   patterns: RedactionPattern[],
+  projectRoot = '',
 ): { output: string; counts: Record<string, number> } {
   const counts: Record<string, number> = {};
   for (const { type } of patterns) {
     if (!(type in counts)) counts[type] = 0;
   }
+
+  // Roots appear JSON-escaped inside JSONL strings.
+  const root = JSON.stringify(projectRoot).slice(1, -1);
+  const protectRoot = root.length >= MIN_PROTECTED_ROOT_LENGTH;
 
   let output = jsonl;
   for (const { type, regex } of patterns) {
@@ -39,10 +50,15 @@ export function redact(
     const flags = regex.flags.includes('g') ? regex.flags : `${regex.flags}g`;
     const re = new RegExp(regex.source, flags);
     let matchCount = 0;
-    output = output.replace(re, () => {
-      matchCount += 1;
-      return `<REDACTED:${type}>`;
-    });
+    const scrub = (text: string): string =>
+      text.replace(re, () => {
+        matchCount += 1;
+        return `<REDACTED:${type}>`;
+      });
+    output =
+      protectRoot && type === 'aws_secret_key'
+        ? output.split(root).map(scrub).join(root)
+        : scrub(output);
     counts[type] = (counts[type] ?? 0) + matchCount;
   }
 

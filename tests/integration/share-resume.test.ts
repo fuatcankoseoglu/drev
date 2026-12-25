@@ -299,7 +299,7 @@ describe('share-resume integration (T26)', () => {
       expect(stats.filesTouched).toContain(planted.filePathInJsonl);
 
       const parentRaw = await readFile(files.parent, 'utf8');
-      const parentRedacted = redact(parentRaw, DEFAULT_PATTERNS);
+      const parentRedacted = redact(parentRaw, DEFAULT_PATTERNS, userA.projectRoot);
       expect(parentRedacted.counts['github_pat']).toBe(1);
       expect(parentRedacted.output).not.toContain(planted.ghPat);
       expect(parentRedacted.output).toContain('<REDACTED:github_pat>');
@@ -307,7 +307,7 @@ describe('share-resume integration (T26)', () => {
       // Subagent JSONL is also redacted (no PAT in our subagent fixture, but
       // the share pass runs redact on it regardless — we just exercise the call).
       const subRaw = await readFile(files.subagents[0]!, 'utf8');
-      const subRedacted = redact(subRaw, DEFAULT_PATTERNS);
+      const subRedacted = redact(subRaw, DEFAULT_PATTERNS, userA.projectRoot);
       expect(subRedacted.counts['github_pat']).toBe(0);
 
       const sharedAt = new Date('2026-04-30T18:15:00Z');

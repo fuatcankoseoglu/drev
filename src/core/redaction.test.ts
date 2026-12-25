@@ -114,6 +114,28 @@ describe('default pattern: aws_secret_key (aggressive)', () => {
   });
 });
 
+describe('redact: project root protection', () => {
+  // `bn/<30 chars>/T/drev` is a 40-char run, the shape of a macOS temp path.
+  const root = `/var/folders/bn/${'r6'.repeat(15)}/T/drev-it/work`;
+  const secret = 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY';
+
+  it('keeps the project root that the aws_secret_key pattern matches', () => {
+    const line = JSON.stringify({ cwd: root, file: `${root}/src/index.ts` });
+    expect(redact(line, DEFAULT_PATTERNS).output).not.toContain(root);
+    expect(redact(line, DEFAULT_PATTERNS, root).output).toBe(line);
+  });
+  it('still redacts a secret next to or directly after the root', () => {
+    const line = JSON.stringify({ cwd: root, a: secret, b: `${root}/${secret}`, c: `${root}=${secret}` });
+    const { output } = redact(line, DEFAULT_PATTERNS, root);
+    expect(output).not.toContain(secret);
+    expect(output).toContain(`"cwd":"${root}"`);
+  });
+  it('does not protect a short root, which can occur inside a secret', () => {
+    const { counts } = redact(`"${secret}"`, DEFAULT_PATTERNS, '/K7MD');
+    expect(counts['aws_secret_key']).toBe(1);
+  });
+});
+
 describe('default pattern: github_pat', () => {
   it('positive: ghp_ + 36 alnum', () => {
     const r = runOne('github_pat', `tok=ghp_${'A'.repeat(36)} more`);

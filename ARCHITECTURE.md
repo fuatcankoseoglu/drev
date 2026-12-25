@@ -325,7 +325,7 @@ const DEFAULT_PATTERNS: RedactionPattern[] = [
 
 Each pattern has a `type` (used in the redacted marker and in `meta.yaml.redactions`) and a `regex` with the global flag.
 
-**Note:** `aws_secret_key` is intentionally aggressive (40-char base64-ish strings) and will produce false positives. This is acceptable: false positives mean an unrelated string gets `<REDACTED:aws_secret_key>` which is harmless, while false negatives leak a credential.
+**Note:** `aws_secret_key` is intentionally aggressive (40-char base64-ish strings) and will produce false positives. This is acceptable: false positives mean an unrelated string gets `<REDACTED:aws_secret_key>` which is harmless, while false negatives leak a credential. The one exception is the project root of the session: `share` passes it to `redact()`, and this pattern leaves it intact, because resume cannot rewrite a redacted path.
 
 ### 8.2 The Redaction Function
 
