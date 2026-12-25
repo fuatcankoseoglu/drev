@@ -5,13 +5,13 @@
   "type": "module",
   "license": "MIT",
   "author": "Fuat Can Köseoğlu",
-  "homepage": "https://github.com/Codeturion/drev#readme",
+  "homepage": "https://github.com/fuatcankoseoglu/drev#readme",
   "bugs": {
-    "url": "https://github.com/Codeturion/drev/issues"
+    "url": "https://github.com/fuatcankoseoglu/drev/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Codeturion/drev.git"
+    "url": "git+https://github.com/fuatcankoseoglu/drev.git"
   },
   "keywords": [
     "drev",

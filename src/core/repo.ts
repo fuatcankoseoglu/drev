@@ -8,7 +8,7 @@ const MAX_NAME_LENGTH = 64;
 
 const README_TEMPLATE = `# Drev Sessions
 
-This repository is managed by [Drev](https://github.com/Codeturion/drev).
+This repository is managed by [Drev](https://github.com/fuatcankoseoglu/drev).
 It stores Claude Code sessions shared by team members under \`users/<username>/\`.
 
 Use \`drev list\` to browse, \`drev resume <name>\` to continue a session.

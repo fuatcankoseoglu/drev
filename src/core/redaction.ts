@@ -79,7 +79,7 @@ const MCP_TOOL_NAME_RE = /^mcp__[A-Za-z0-9_-]+__[A-Za-z0-9_-]+$/;
 // high-entropy, never user-controlled content.
 const SIGNATURE_FIELD_RE = /"signature"\s*:\s*"[^"]+"/g;
 // Tokens with three or more forward slashes are path / URL fragments
-// (`com/Codeturion/drev/actions/workflows/publish`,
+// (`com/fuatcankoseoglu/drev/actions/workflows/publish`,
 // `users/fuat/2026-05-01-x/`, etc.). API keys / secrets in modern formats
 // use base64url (`-`, `_`) rather than `/`, so a real leak with 3+ slashes
 // is a vanishingly rare false negative versus dozens of false positives

@@ -4,7 +4,7 @@ Thanks for the interest. drev is small and intentionally so, but bug reports, ed
 
 ## Reporting bugs
 
-Open an issue at https://github.com/Codeturion/drev/issues with:
+Open an issue at https://github.com/fuatcankoseoglu/drev/issues with:
 
 - What you ran (`drev <command>` exact invocation)
 - What you expected
@@ -21,7 +21,7 @@ Don't open a public issue. See [SECURITY.md](./SECURITY.md).
 ## Local development
 
 ```
-git clone https://github.com/Codeturion/drev.git
+git clone https://github.com/fuatcankoseoglu/drev.git
 cd drev
 npm install        # also runs the build via 'prepare'
 npm test           # full vitest suite (28 files, 572+ tests)

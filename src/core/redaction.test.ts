@@ -420,8 +420,8 @@ describe('findSuspiciousTokens', () => {
 
   it('does not flag path or URL fragments (3+ slashes)', () => {
     const fragments = [
-      'com/Codeturion/drev/actions/workflows/publish',
-      'io/github/last-commit/Codeturion/drev',
+      'com/fuatcankoseoglu/drev/actions/workflows/publish',
+      'io/github/last-commit/fuatcankoseoglu/drev',
       'users/fuat/2026-05-01-inventory-sync-fix/',
       'https://example.com/api/v1/things/abc/def',
     ].join(' ');

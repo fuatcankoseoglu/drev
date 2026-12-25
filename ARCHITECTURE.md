@@ -603,7 +603,7 @@ npm install -g @codeturion/drev
 
 Add `.claude-plugin/plugin.json` and `marketplace.json` per Claude Code plugin spec. Distribute via:
 ```
-claude plugin marketplace add codeturion/drev
+claude plugin marketplace add fuatcankoseoglu/drev
 claude plugin install drev@drev-marketplace
 ```
 

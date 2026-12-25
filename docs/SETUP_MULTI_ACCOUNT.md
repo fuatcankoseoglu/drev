@@ -42,7 +42,7 @@ The test below confirms both.
 1. Get drev installed and auth'd (see auth setup below if you haven't)
 2. Init against the same repo:
    ```bash
-   drev init git@github-<label>:Codeturion/drev-test-sessions.git
+   drev init git@github-<label>:fuatcankoseoglu/drev-test-sessions.git
    # Or the URL form if you went the gh-switch route
    ```
 3. Pull the latest and confirm the share is visible:
@@ -103,7 +103,7 @@ You need to configure `git` and/or `gh` directly, not the GUI client.
 
 ## Symptom
 
-Running `drev init <Codeturion/some-repo>` (or any URL pointing at a repo only the second account has access to) fails with:
+Running `drev init <fuatcankoseoglu/some-repo>` (or any URL pointing at a repo only the second account has access to) fails with:
 
 ```
 ERROR: Repository not found.

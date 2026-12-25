@@ -101,7 +101,7 @@ Both are deliberately scoped to v0.1.x rather than blocking v0.1.0, because the 
 ## Try it
 
 ```bash
-git clone https://github.com/Codeturion/drev.git
+git clone https://github.com/fuatcankoseoglu/drev.git
 cd drev
 npm install
 npm test          # 572 passing

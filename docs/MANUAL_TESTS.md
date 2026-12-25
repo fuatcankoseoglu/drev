@@ -33,12 +33,12 @@ Some Drev behaviors can't be reasonably automated. These procedures must be re-r
 ### Machine A (producer)
 
 1. Have a real Claude Code session of ≥30 turns and ≥5 tool calls available.
-2. `drev init <private-repo>` (or `drev init Codeturion/test-cross-machine`)
+2. `drev init <private-repo>` (or `drev init fuatcankoseoglu/test-cross-machine`)
 3. `drev share --session-id <id> --name xmachine-test`
 
 ### Machine B (consumer)
 
-4. `drev init <same-private-repo>` (or `drev init Codeturion/test-cross-machine`: shorthand idempotent)
+4. `drev init <same-private-repo>` (or `drev init fuatcankoseoglu/test-cross-machine`: shorthand idempotent)
 5. `drev list`: confirm `xmachine-test` appears
 6. From any directory you want as the destination project root, `drev resume xmachine-test` (passes `--into <path>` if you're not inside a git repo)
 7. Claude Code launches with the resumed session
