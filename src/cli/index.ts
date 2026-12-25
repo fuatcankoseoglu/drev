@@ -17,6 +17,9 @@ import * as autoshare from './commands/autoshare.js';
 import * as autoshareSweep from './commands/autoshare-sweep.js';
 import * as exportCmd from './commands/export.js';
 
+// Set by tsup from package.json.
+declare const __DREV_VERSION__: string;
+
 type CommandModule = { register?: (program: CommanderCommand) => void };
 
 const modules: CommandModule[] = [
@@ -41,7 +44,7 @@ async function main(): Promise<void> {
   program
     .name('drev')
     .description('Share Claude Code sessions through a Git repo.')
-    .version('0.2.0')
+    .version(__DREV_VERSION__)
     .allowExcessArguments(false)
     .showHelpAfterError();
 
